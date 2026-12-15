@@ -96,7 +96,7 @@ def main() -> None:
     news_blackout_before_minutes = _env_float("NEWS_BLACKOUT_BEFORE_MINUTES", 120.0)
     news_blackout_after_minutes = _env_float("NEWS_BLACKOUT_AFTER_MINUTES", 60.0)
     news_upcoming_event_hours = _env_float("NEWS_UPCOMING_EVENT_HOURS", 24.0)
-    candle_alert_enabled = os.environ.get("CANDLE_ALERT_ENABLED", "true").lower() == "true"
+    candle_alert_enabled = os.environ.get("CANDLE_ALERT_ENABLED", "false").lower() == "true"
     candle_alert_min_length_usd = _env_float("CANDLE_ALERT_MIN_LENGTH_USD", 5.0)
 
     print("Fetching gold data (Swing 1h)...")
