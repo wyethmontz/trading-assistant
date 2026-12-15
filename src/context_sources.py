@@ -122,8 +122,13 @@ def get_macro_snapshot(period: str = "5d", interval: str = "1h") -> tuple[pd.Dat
 
 def get_gold_news(limit: int = 8) -> pd.DataFrame:
     """Fetch latest news items attached to the Gold futures ticker from Yahoo Finance."""
-    ticker = yf.Ticker("GC=F")
-    items = ticker.news or []
+    # Yahoo's news endpoint fails on its own at times; a missing headline list must
+    # never stop the run, so the signal is still sent without Yahoo news.
+    try:
+        items = yf.Ticker("GC=F").news or []
+    except Exception as exc:
+        print(f"[news] Yahoo gold news unavailable, continuing without it: {exc}")
+        return pd.DataFrame()
 
     parsed_rows: list[dict[str, str]] = []
     for item in items[:limit]:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -10,7 +11,9 @@ import pandas as pd
 from src.market_data import get_gold_data
 
 
-SIGNAL_LOG_PATH = Path("data/signal_log.csv")
+# The VPS sets SIGNAL_LOG_PATH to an untracked file so its runs never leave
+# changes in the clone that would block the next git pull.
+SIGNAL_LOG_PATH = Path(os.environ.get("SIGNAL_LOG_PATH") or "data/signal_log.csv")
 
 COLUMNS = [
     "timestamp",
